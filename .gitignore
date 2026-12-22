@@ -1,0 +1,33 @@
+# Environment variables and secrets (NEVER commit these!)
+.env
+.env.*
+!.env.example
+
+# Compiled Go binaries and build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+task-management-api
+bin/
+dist/
+
+# Logs and temporary files
+*.log
+tmp/
+
+# IDE and Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Windows / macOS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Note: The docs/ folder (generated Swagger files) IS intentionally tracked in Git.

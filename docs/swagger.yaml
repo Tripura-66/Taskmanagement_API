@@ -1,0 +1,244 @@
+basePath: /api
+definitions:
+  models.CreateTaskRequest:
+    properties:
+      description:
+        example: Build a Task Management REST API with Swagger docs
+        type: string
+      status:
+        enum:
+        - pending
+        - in_progress
+        - completed
+        example: pending
+        type: string
+      title:
+        example: Learn Go and PostgreSQL
+        maxLength: 150
+        type: string
+    required:
+    - title
+    type: object
+  models.DeleteTaskResponse:
+    properties:
+      id:
+        example: 1
+        type: integer
+      message:
+        example: Task deleted successfully
+        type: string
+    type: object
+  models.ErrorResponse:
+    properties:
+      details:
+        example: 'status must be one of: pending, in_progress, completed'
+        type: string
+      error:
+        example: Invalid request
+        type: string
+    type: object
+  models.Task:
+    properties:
+      created_at:
+        example: "2026-12-22T10:00:00Z"
+        type: string
+      description:
+        example: Build a Task Management REST API with Swagger docs
+        type: string
+      id:
+        example: 1
+        type: integer
+      status:
+        enum:
+        - pending
+        - in_progress
+        - completed
+        example: pending
+        type: string
+      title:
+        example: Learn Go and PostgreSQL
+        type: string
+      updated_at:
+        example: "2026-12-22T10:00:00Z"
+        type: string
+    type: object
+  models.UpdateTaskRequest:
+    properties:
+      description:
+        example: Completed full CRUD API with Swagger documentation
+        type: string
+      status:
+        enum:
+        - pending
+        - in_progress
+        - completed
+        example: in_progress
+        type: string
+      title:
+        example: Master Go and PostgreSQL
+        maxLength: 150
+        type: string
+    required:
+    - status
+    - title
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: A REST API backend for managing tasks built with Go (Gin), PostgreSQL
+    (pgx), and Swagger documentation.
+  title: Task Management API
+  version: "1.0"
+paths:
+  /tasks:
+    get:
+      description: Retrieves all tasks from PostgreSQL ordered by newest first.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Task'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Get all tasks
+      tags:
+      - tasks
+    post:
+      consumes:
+      - application/json
+      description: Creates a new task and saves it to PostgreSQL. Status defaults
+        to 'pending' if omitted.
+      parameters:
+      - description: Task payload
+        in: body
+        name: task
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Task'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Create a new task
+      tags:
+      - tasks
+  /tasks/{id}:
+    delete:
+      description: Deletes a task from PostgreSQL using its numeric ID.
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.DeleteTaskResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Delete a task
+      tags:
+      - tasks
+    get:
+      description: Retrieves a single task from PostgreSQL using its numeric ID.
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Task'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Get a task by ID
+      tags:
+      - tasks
+    put:
+      consumes:
+      - application/json
+      description: Updates title, description, and status for an existing task in
+        PostgreSQL.
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated task payload
+        in: body
+        name: task
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Task'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Update an existing task
+      tags:
+      - tasks
+schemes:
+- http
+swagger: "2.0"
